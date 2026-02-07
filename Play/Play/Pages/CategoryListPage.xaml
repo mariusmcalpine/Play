@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+	x:Class="Play.Pages.CategoryListPage"
+	xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+	xmlns:models="clr-namespace:Play.Models"
+	xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit">
+
+	<ContentPage.Behaviors>
+		<toolkit:EventToCommandBehavior Command="{Binding AppearingCommand}" EventName="Appearing" />
+	</ContentPage.Behaviors>
+
+	<VerticalStackLayout
+		Margin="{StaticResource LayoutPadding}"
+		BindableLayout.ItemsSource="{Binding Categories}"
+		Spacing="{StaticResource LayoutSpacing}">
+		<BindableLayout.ItemTemplate>
+			<DataTemplate x:DataType="models:Category">
+				<Border Style="{StaticResource CardStyle}">
+					<VerticalStackLayout Padding="20">
+						<Label FontSize="24" Text="{Binding Title}" />
+					</VerticalStackLayout>
+					<!--<Border.GestureRecognizers>
+						<TapGestureRecognizer Command="{Binding NavigateToCategoryCommand, Source={RelativeSource AncestorType={x:Type vm:CategoryListViewModel}}, x:DataType=vm:CategoryListViewModel}" CommandParameter="{Binding .}" />
+					</Border.GestureRecognizers>-->
+				</Border>
+			</DataTemplate>
+		</BindableLayout.ItemTemplate>
+	</VerticalStackLayout>
+</ContentPage>

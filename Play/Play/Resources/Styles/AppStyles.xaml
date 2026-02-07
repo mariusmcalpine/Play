@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary
+	x:Class="Play.Resources.Styles.AppStyles"
+	xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+	xmlns:f="clr-namespace:Fonts">
+
+	<!--  https://fluent2.microsoft.design/typography/  -->
+	<OnIdiom
+		x:Key="IconSize"
+		x:TypeArguments="x:Double"
+		Default="20">
+		<OnIdiom.Desktop>32</OnIdiom.Desktop>
+	</OnIdiom>
+
+	<OnIdiom
+		x:Key="IconSizeSmall"
+		x:TypeArguments="x:Double"
+		Default="12">
+		<OnIdiom.Desktop>18</OnIdiom.Desktop>
+	</OnIdiom>
+
+	<OnIdiom
+		x:Key="LayoutPadding"
+		x:TypeArguments="Thickness"
+		Default="15">
+		<OnIdiom.Desktop>30</OnIdiom.Desktop>
+	</OnIdiom>
+
+	<OnIdiom
+		x:Key="LayoutSpacing"
+		x:TypeArguments="x:Double"
+		Default="5">
+		<OnIdiom.Desktop>15</OnIdiom.Desktop>
+	</OnIdiom>
+
+
+	<FontImageSource
+		x:Key="IconAdd"
+		FontFamily="{x:Static f:FluentUI.FontFamily}"
+		Glyph="{x:Static f:FluentUI.add_32_regular}"
+		Size="{StaticResource IconSize}"
+		Color="{AppThemeBinding Light={StaticResource White},
+		                        Dark={StaticResource LightOnDarkBackground}}" />
+
+	<Style TargetType="Border" x:Key="CardStyle">
+		<Setter Property="StrokeShape" Value="RoundRectangle 20"/>
+		<Setter Property="Background" Value="{AppThemeBinding Light={StaticResource LightSecondaryBackground},Dark={StaticResource DarkSecondaryBackground}}"/>
+		<Setter Property="StrokeThickness" Value="0"/>
+		<Setter Property="Padding" Value="{OnIdiom 15, Desktop=20}"/>
+	</Style>
+
+</ResourceDictionary>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+	x:Class="Play.AppShell"
+	xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+	xmlns:fonts="clr-namespace:Fonts"
+	xmlns:local="clr-namespace:Play"
+	xmlns:pages="clr-namespace:Play.Pages"
+	Title="Play"
+	Shell.FlyoutBehavior="Flyout">
+
+	<ShellContent
+		Title="Loading"
+		ContentTemplate="{DataTemplate pages:LoadingPage}"
+		Route="LoadingPage"
+		Shell.FlyoutBehavior="Disabled"
+		Shell.FlyoutItemIsVisible="False" />
+
+	<ShellContent
+		Title="Login"
+		ContentTemplate="{DataTemplate pages:LoginPage}"
+		Route="LoginPage"
+		Shell.FlyoutBehavior="Disabled"
+		Shell.FlyoutItemIsVisible="False" />
+
+	<ShellContent
+		Title="Login"
+		ContentTemplate="{DataTemplate pages:OnboardingPage}"
+		Route="OnboardingPage"
+		Shell.FlyoutBehavior="Disabled"
+		Shell.FlyoutItemIsVisible="False" />
+
+	<TabBar Route="MainTabs">
+		<ShellContent
+			Title="Children"
+			ContentTemplate="{DataTemplate pages:ChildListPage}"
+			Route="ChildListPage">
+			<ShellContent.Icon>
+				<FontImageSource
+					FontFamily="{x:Static fonts:FluentUI.FontFamily}"
+					Glyph="{x:Static fonts:FluentUI.guardian_48_regular}"
+					Size="32"
+					Color="{AppThemeBinding Light={StaticResource DarkOnLightBackground},
+					                        Dark={StaticResource LightOnDarkBackground}}" />
+			</ShellContent.Icon>
+		</ShellContent>
+
+		<ShellContent
+			Title="Dashboard"
+			ContentTemplate="{DataTemplate pages:DashboardPage}"
+			Route="DashboardPage">
+			<ShellContent.Icon>
+				<FontImageSource
+					FontFamily="{x:Static fonts:FluentUI.FontFamily}"
+					Glyph="{x:Static fonts:FluentUI.diversity_48_regular}"
+					Size="32"
+					Color="{AppThemeBinding Light={StaticResource DarkOnLightBackground},
+					                        Dark={StaticResource LightOnDarkBackground}}" />
+			</ShellContent.Icon>
+		</ShellContent>
+
+		<ShellContent
+			Title="Tracking"
+			ContentTemplate="{DataTemplate pages:CategoryListPage}"
+			Route="CategoryListPage">
+			<ShellContent.Icon>
+				<FontImageSource
+					FontFamily="{x:Static fonts:FluentUI.FontFamily}"
+					Glyph="{x:Static fonts:FluentUI.games_48_regular}"
+					Size="32"
+					Color="{AppThemeBinding Light={StaticResource DarkOnLightBackground},
+					                        Dark={StaticResource LightOnDarkBackground}}" />
+			</ShellContent.Icon>
+		</ShellContent>
+	</TabBar>
+
+
+	<Shell.FlyoutHeader>
+		<VerticalStackLayout Padding="20">
+			<Label FontSize="12" Text="Welcome" />
+			<Label
+				FontAttributes="Bold"
+				FontSize="18"
+				Text="{Binding UserName}" />
+
+			<!--  ADD MORE DETAIL HERE WE WANT TO SEE IN THE HEADER  -->
+		</VerticalStackLayout>
+	</Shell.FlyoutHeader>
+
+	<Shell.FlyoutFooter>
+		<Grid Padding="30">
+			<!--  ADD MORE DETAIL HERE WE WANT TO SEE IN THE FOOTER  -->
+			<Button Command="{Binding LogoutCommand}" Text="Logout" />
+		</Grid>
+	</Shell.FlyoutFooter>
+
+</Shell>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+	x:Class="Play.Pages.OnboardingPage"
+	xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+	Title="Onboarding">
+
+	<Grid Background="{DynamicResource Primary}" RowDefinitions="1*,2*">
+
+		<Image
+			Aspect="AspectFit"
+			HeightRequest="185"
+			Source="tree.png" />
+
+		<Border
+			Grid.Row="1"
+			StrokeShape="RoundRectangle 20, 20, 0, 0"
+			StrokeThickness="0">
+			<Grid RowDefinitions="*,Auto">
+
+				<!--  Main content  -->
+				<StackLayout Padding="30" Spacing="10">
+					<Label
+						FontSize="24"
+						HorizontalOptions="Center"
+						Text="{Binding Title}" />
+
+					<Label
+						HorizontalOptions="Center"
+						HorizontalTextAlignment="Center"
+						Text="{Binding Description}" />
+
+					<Button
+						Margin="0,30,0,0"
+						Command="{Binding ContinueCommand}"
+						Text="Continue" />
+
+					<Button Command="{Binding SkipCommand}" Text="Skip" />
+				</StackLayout>
+
+				<!--  Progress indicators  -->
+				<StackLayout
+					Grid.Row="1"
+					Margin="0,0,0,20"
+					HorizontalOptions="Center"
+					Orientation="Horizontal"
+					Spacing="8">
+
+					<BoxView
+						CornerRadius="4"
+						HeightRequest="8"
+						WidthRequest="8"
+						Color="{StaticResource Primary}" />
+
+					<BoxView
+						CornerRadius="4"
+						HeightRequest="8"
+						WidthRequest="8"
+						Color="{StaticResource PrimaryDark}" />
+
+					<BoxView
+						CornerRadius="4"
+						HeightRequest="8"
+						WidthRequest="8"
+						Color="{StaticResource PrimaryDark}" />
+
+				</StackLayout>
+
+			</Grid>
+		</Border>
+
+	</Grid>
+
+</ContentPage>

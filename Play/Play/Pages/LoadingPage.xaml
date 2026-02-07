@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+	x:Class="Play.Pages.LoadingPage"
+	xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+	xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+	Title="Loading">
+
+	<ContentPage.Behaviors>
+		<toolkit:EventToCommandBehavior Command="{Binding AppearingCommand}" EventName="Appearing" />
+	</ContentPage.Behaviors>
+
+	<StackLayout HorizontalOptions="Center" VerticalOptions="Center">
+		<ActivityIndicator IsRunning="True" />
+		<Label Text="Checking authentication state..." />
+	</StackLayout>
+</ContentPage>
